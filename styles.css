@@ -204,6 +204,7 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
 .ribbon-bow:hover { filter: drop-shadow(0 6px 9px rgba(70,20,35,.22)); transform: translate(-50%, -50%) scale(1.07); }
 .bow-loop {
   position: absolute;
+  z-index: 1;
   top: 21px;
   width: 71px;
   height: 51px;
@@ -213,11 +214,12 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
 }
 .bow-loop-left { left: 24px; border-radius: 80% 12% 70% 35%; transform: rotate(26deg) skewY(-7deg); }
 .bow-loop-right { right: 24px; border-radius: 12% 80% 35% 70%; transform: rotate(-26deg) skewY(7deg); }
-.bow-tail { position: absolute; z-index: -1; top: 56px; width: 27px; height: 38px; background: linear-gradient(120deg, #8b3247, #64192d); border: 1px solid rgba(240,202,151,.65); filter: drop-shadow(0 2px 3px rgba(67,20,31,.18)); }
+.bow-tail { position: absolute; z-index: 0; top: 56px; width: 27px; height: 38px; background: linear-gradient(120deg, #a6495c, #65192d); border: 1px solid rgba(240,202,151,.75); filter: drop-shadow(0 2px 3px rgba(67,20,31,.18)); }
 .bow-tail-left { left: 69px; clip-path: polygon(8% 0, 100% 0, 78% 100%, 52% 82%, 0 100%); transform: rotate(17deg); }
 .bow-tail-right { right: 68px; clip-path: polygon(0 0, 92% 0, 100% 100%, 48% 82%, 22% 100%); transform: rotate(-17deg); }
 .bow-knot {
   position: absolute;
+  z-index: 2;
   top: 34px;
   left: 50%;
   display: flex;
@@ -235,6 +237,7 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
 }
 .bow-instruction {
   position: absolute;
+  z-index: 2;
   right: 0;
   bottom: -2px;
   left: 0;
