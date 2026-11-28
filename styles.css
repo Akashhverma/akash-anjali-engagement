@@ -343,7 +343,7 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
 .slide[hidden] { display: none !important; }
 .couple-reveal { display: grid; min-height: 415px; grid-template-columns: minmax(260px,.86fr) minmax(300px,1fr); align-items: stretch; border: 1px solid rgba(170,136,86,.35); box-shadow: 0 15px 36px rgba(85,49,31,.08); }
 .couple-portrait { position: relative; min-height: 415px; overflow: hidden; background: #b79061; }
-.couple-portrait img { display: block; width: 100%; height: 100%; min-height: 415px; object-fit: cover; object-position: center 5%; filter: saturate(.93); animation: portrait-reveal .9s .12s both; }
+.couple-portrait img { display: block; width: 100%; height: 100%; min-height: 415px; object-fit: cover; object-position: center top; filter: saturate(.93); animation: portrait-reveal .9s .12s both; }
 .couple-portrait::after { position: absolute; inset: 43% 0 0; background: linear-gradient(transparent, rgba(43,23,19,.54)); content: ''; pointer-events: none; }
 .portrait-frame { position: absolute; z-index: 1; inset: 14px; border: 1px solid rgba(255,239,203,.6); pointer-events: none; }
 .portrait-frame::before, .portrait-frame::after { position: absolute; width: 22px; height: 22px; border: 1px solid rgba(255,239,203,.8); content: ''; }
@@ -456,7 +456,7 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
   .story { min-height: 0; gap: 15px; padding: 12px 0 9px; }
   .couple-reveal { grid-template-columns: 1fr; }
   .couple-portrait { height: clamp(238px, 67vw, 330px); min-height: 0; }
-  .couple-portrait img { min-height: 0; object-position: center 5%; }
+  .couple-portrait img { min-height: 0; object-position: center top; }
   .portrait-frame { inset: 10px; }
   .portrait-caption { right: 20px; bottom: 18px; left: 20px; font-size: 12px; }
   .portrait-date { top: 19px; right: 20px; width: 51px; height: 51px; }
