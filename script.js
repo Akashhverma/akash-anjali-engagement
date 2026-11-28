@@ -12,7 +12,7 @@
   const progressLabel = document.getElementById('progress-label');
   const progressCount = document.getElementById('progress-count');
   const toast = document.getElementById('toast');
-  const labels = ['THE HAPPY COUPLE', 'THE BIG DAY', 'THE GATHERING', 'A LITTLE NOTE'];
+  const labels = ['THE HAPPY COUPLE', 'ENGAGEMENT DAY', 'THE GATHERING', 'A LITTLE NOTE'];
   const nextLabels = ['Reveal the date', 'See the venue', 'One last thing'];
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let step = 0;
