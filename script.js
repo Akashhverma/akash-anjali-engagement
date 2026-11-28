@@ -38,7 +38,7 @@
     openEnvelopeButton.disabled = true;
     envelopeStage.classList.add('is-opening');
     envelopeHint.innerHTML = '<span>✦</span> Unfolding a little joy <span>✦</span>';
-    openingTimer = window.setTimeout(showWelcome, prefersReducedMotion ? 80 : 1550);
+    openingTimer = window.setTimeout(showWelcome, prefersReducedMotion ? 80 : 1950);
   }
 
   function render() {
@@ -55,9 +55,18 @@
       ? '← <span>Back to note</span>'
       : '← <span>Back</span>';
     nextButton.innerHTML = step === slides.length - 1
-      ? 'Relive the moment <span aria-hidden="true">↻</span>'
-      : nextLabels[step] + ' <span aria-hidden="true">→</span>';
+      ? 'Relive the moment <span class="next-arrow" aria-hidden="true">↻</span>'
+      : nextLabels[step] + ' <span class="next-arrow" aria-hidden="true">→</span>';
     nextButton.setAttribute('aria-label', step === slides.length - 1 ? 'Relive the invitation from the beginning' : nextLabels[step]);
+    if (!prefersReducedMotion && typeof nextButton.animate === 'function') {
+      nextButton.animate(
+        [
+          { opacity: 0, transform: 'translateY(10px) scale(.98)' },
+          { opacity: 1, transform: 'translateY(0) scale(1)' }
+        ],
+        { duration: 720, easing: 'cubic-bezier(.16,1,.3,1)' }
+      );
+    }
     if (step === 1) updateCountdown();
   }
 
