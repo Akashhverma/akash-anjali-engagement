@@ -253,9 +253,11 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
   touch-action: none;
   user-select: none;
   transform: translateX(-50%);
+  transform-origin: 50% 0;
   -webkit-user-select: none;
+  animation: thread-sway 2.8s ease-in-out infinite;
 }
-.pull-thread.is-pulling { cursor: grabbing; }
+.pull-thread.is-pulling { cursor: grabbing; animation-play-state: paused; }
 .thread-line {
   position: absolute;
   top: 0;
@@ -564,6 +566,7 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
 @keyframes green-aura { 0%,100% { filter: drop-shadow(0 2px 3px rgba(41,91,61,.07)); } 50% { filter: drop-shadow(0 4px 8px rgba(41,91,61,.2)); } }
 @keyframes gold-aura { 0%,100% { filter: drop-shadow(0 2px 3px rgba(170,136,86,.05)); } 50% { filter: drop-shadow(0 4px 8px rgba(170,136,86,.17)); } }
 @keyframes thread-launch { to { opacity: 0; transform: translate(-50%,16px) scale(.94); } }
+@keyframes thread-sway { 0%,100% { transform: translateX(-50%) rotate(0deg); } 22% { transform: translateX(-50%) rotate(-4deg); } 52% { transform: translateX(-50%) rotate(1.5deg); } 78% { transform: translateX(-50%) rotate(4deg); } }
 @keyframes flower-burst { 0% { opacity: 0; transform: translate3d(-50%,-50%,0) scale(.28) rotate(0deg); } 12% { opacity: 1; } 76% { opacity: .95; } 100% { opacity: 0; transform: translate3d(calc(-50% + var(--burst-x)),calc(-50% + var(--burst-y)),0) scale(1.02) rotate(var(--burst-rotate)); } }
 @keyframes text-sheen { 0%,100% { background-position: 100% 50%; } 50% { background-position: 0% 50%; } }
 @keyframes countdown-tick { 0% { opacity: .25; transform: translateY(-8px) rotateX(38deg); } 68% { opacity: 1; transform: translateY(2px) rotateX(-4deg); } 100% { opacity: 1; transform: translateY(0) rotateX(0); } }
