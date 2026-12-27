@@ -467,7 +467,7 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
 .countdown div { display: flex; min-width: 0; max-width: 76px; min-height: 66px; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 7px 3px; background: linear-gradient(145deg, rgba(255,255,255,.68), rgba(239,226,205,.44)); border: 1px solid rgba(170,136,86,.29); border-radius: 10px; box-shadow: inset 0 1px rgba(255,255,255,.72), 0 4px 12px rgba(94,59,38,.04); }
 .countdown strong { display: block; color: var(--wine); font-family: var(--serif); font-size: clamp(17px, 4.7vw, 22px); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1; transform-origin: 50% 65%; }
 .countdown-digit { display: inline-block; transform-origin: 50% 65%; }
-.countdown span { color: #927d61; font-size: 7px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.countdown div > span { color: #927d61; font-size: 7px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
 .countdown i { padding: 0 1px 12px; color: #b18d5a; font-size: 12px; font-style: normal; }
 .countdown-today { margin: 0; }
 .venue-title { color: var(--wine); font-size: clamp(47px, 6vw, 62px); letter-spacing: -.05em; line-height: 1.04; }
@@ -743,7 +743,7 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
   .date-slide .countdown { margin: 5px auto 0; }
   .countdown div { min-height: 48px; gap: 3px; padding: 5px 2px; }
   .countdown strong { font-size: 16px; }
-  .countdown span { font-size: 6px; }
+  .countdown div > span { font-size: 6px; }
   .venue-title { font-size: 38px; }
   .venue-note { font-size: 10px; }
   .closing-title { font-size: 35px; }
