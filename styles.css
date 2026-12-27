@@ -504,7 +504,7 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
   .details-recap { gap: 8px; margin-top: 16px; padding: 11px 8px; }
   .recap-item strong { font-size: 10px; }
   .secondary-actions { gap: 6px; }
-  .secondary-button { min-width: 0; flex: 1 1 125px; padding: 0 8px; font-size: 8px; }
+  .secondary-button { min-width: 0; flex: 1 1 calc(50% - 3px); padding: 0 8px; font-size: 8px; }
   .paper-bottom { margin-top: 0; }
   .controls { min-height: 43px; }
   .footer-line { margin-top: 11px; }
@@ -602,7 +602,7 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
   .chapter-name { font-size: 6px; }
   .controls { min-height: 23px; }
   .footer-line { display: none; }
-  .couple-reveal { grid-template-rows: minmax(125px, 1fr) auto; }
+  .couple-reveal { grid-template-rows: minmax(90px, 1fr) auto; }
   .couple-copy { padding: 6px 7px 8px; }
   .couple-copy .ornament { display: none; }
   .couple-copy .eyebrow { margin-bottom: 3px; font-size: 6px; }
@@ -613,13 +613,21 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
   .couple-copy .lede { margin-top: 3px; font-size: 10px; }
   .small-note { display: none; }
   .story-next-button { min-height: 38px; }
+  .slide:not(.slide-couple) .ornament { display: none; }
+  .slide:not(.slide-couple) .eyebrow { margin-bottom: 5px; font-size: 7px; }
   .date-number { font-size: 58px; }
+  .date-display ~ .lede, .closing-title + .lede { margin-top: 5px; font-size: 11px; }
+  .countdown { margin-top: 8px; }
   .venue-title { font-size: 38px; }
+  .venue-note { font-size: 10px; }
   .closing-title { font-size: 35px; }
-  .details-recap { margin-top: 8px; }
+  .details-recap { gap: 5px; margin-top: 6px; padding: 6px; }
+  .recap-item strong { font-size: 8px; }
   .final-actions { margin-top: 7px; }
-  .secondary-button { min-height: 34px; }
-  .signoff { margin-top: 5px; }
+  .whatsapp-button { min-height: 35px; }
+  .secondary-actions { gap: 4px; }
+  .secondary-button { min-height: 32px; padding: 0 4px; font-size: 7px; }
+  .signoff { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
