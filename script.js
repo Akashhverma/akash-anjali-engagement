@@ -201,12 +201,26 @@
       document.getElementById('countdown').innerHTML = '<p class="lede countdown-today">The day we have been waiting for is here ✦</p>';
       return;
     }
-    const totalMinutes = Math.floor(remaining / 60000);
-    document.getElementById('days').textContent = Math.floor(totalMinutes / 1440).toString();
-    document.getElementById('hours').textContent = Math.floor((totalMinutes % 1440) / 60).toString().padStart(2, '0');
-    document.getElementById('minutes').textContent = (totalMinutes % 60).toString().padStart(2, '0');
+    const totalSeconds = Math.floor(remaining / 1000);
+    const values = [
+      ['days', Math.floor(totalSeconds / 86400).toString()],
+      ['hours', Math.floor((totalSeconds % 86400) / 3600).toString().padStart(2, '0')],
+      ['minutes', Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0')],
+      ['seconds', (totalSeconds % 60).toString().padStart(2, '0')]
+    ];
+    values.forEach(([id, value]) => {
+      const counter = document.getElementById(id);
+      if (counter.textContent === value) return;
+      counter.textContent = value;
+      if (!prefersReducedMotion && typeof counter.animate === 'function') {
+        counter.animate([
+          { opacity: .25, transform: 'translateY(-8px) rotateX(38deg)' },
+          { opacity: 1, transform: 'translateY(0) rotateX(0)' }
+        ], { duration: 360, easing: 'cubic-bezier(.16,1,.3,1)' });
+      }
+    });
   }
-  window.setInterval(() => { if (!invitation.hidden && step === 1) updateCountdown(); }, 60_000);
+  window.setInterval(() => { if (!invitation.hidden && step === 1) updateCountdown(); }, 1000);
 
   function showToast(message) {
     window.clearTimeout(toastTimer);
