@@ -19,6 +19,12 @@
   let step = 0;
   let toastTimer;
   let openingTimer;
+  let hintResetTimer;
+  let threadPointerId = null;
+  let threadStartY = 0;
+  let threadMaxDistance = 0;
+  const threadPullThreshold = 68;
+  const threadPullLimit = 96;
 
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
@@ -36,11 +42,71 @@
 
   function openEnvelope() {
     if (openEnvelopeButton.disabled) return;
+    window.clearTimeout(hintResetTimer);
     openEnvelopeButton.disabled = true;
     envelopeStage.classList.add('is-opening');
     envelopeHint.innerHTML = '<span>✦</span> Unfolding a little joy <span>✦</span>';
     openingTimer = window.setTimeout(showWelcome, prefersReducedMotion ? 80 : 1950);
   }
+
+  function resetThreadPull() {
+    threadPointerId = null;
+    threadMaxDistance = 0;
+    openEnvelopeButton.classList.remove('is-pulling');
+    openEnvelopeButton.classList.remove('is-ready');
+    openEnvelopeButton.style.setProperty('--pull-distance', '0px');
+  }
+
+  openEnvelopeButton.addEventListener('pointerdown', event => {
+    if (openEnvelopeButton.disabled || !event.isPrimary) return;
+    window.clearTimeout(hintResetTimer);
+    threadPointerId = event.pointerId;
+    threadStartY = event.clientY;
+    threadMaxDistance = 0;
+    openEnvelopeButton.classList.add('is-pulling');
+    openEnvelopeButton.classList.remove('is-ready');
+    openEnvelopeButton.setPointerCapture(event.pointerId);
+    envelopeHint.innerHTML = '<span>✧</span> Pull down, then release <span>✧</span>';
+  });
+
+  openEnvelopeButton.addEventListener('pointermove', event => {
+    if (event.pointerId !== threadPointerId) return;
+    const distance = Math.max(0, Math.min(threadPullLimit, event.clientY - threadStartY));
+    threadMaxDistance = Math.max(threadMaxDistance, distance);
+    openEnvelopeButton.style.setProperty('--pull-distance', distance + 'px');
+    if (threadMaxDistance >= threadPullThreshold && !openEnvelopeButton.classList.contains('is-ready')) {
+      openEnvelopeButton.classList.add('is-ready');
+      envelopeHint.innerHTML = '<span>✦</span> Lovely! Release to open <span>✦</span>';
+    }
+  });
+
+  function finishThreadPull(event) {
+    if (event.pointerId !== threadPointerId) return;
+    const shouldOpen = threadMaxDistance >= threadPullThreshold;
+    try { openEnvelopeButton.releasePointerCapture(event.pointerId); } catch { /* The pointer may already be released. */ }
+    if (shouldOpen) {
+      openEnvelopeButton.style.setProperty('--pull-distance', threadPullLimit + 'px');
+      threadPointerId = null;
+      window.setTimeout(openEnvelope, 90);
+    } else {
+      resetThreadPull();
+      envelopeHint.innerHTML = '<span>✧</span> Pull a little further to open <span>✧</span>';
+      hintResetTimer = window.setTimeout(() => {
+        if (!openEnvelopeButton.disabled) envelopeHint.innerHTML = '<span>✧</span> Hold the golden thread and pull down <span>✧</span>';
+      }, 1100);
+    }
+  }
+
+  openEnvelopeButton.addEventListener('pointerup', finishThreadPull);
+  openEnvelopeButton.addEventListener('pointercancel', event => {
+    if (event.pointerId !== threadPointerId) return;
+    resetThreadPull();
+    envelopeHint.innerHTML = '<span>✧</span> Hold the golden thread and pull down <span>✧</span>';
+  });
+  openEnvelopeButton.addEventListener('click', event => {
+    event.preventDefault();
+    if (event.detail === 0) openEnvelope();
+  });
 
   function render() {
     slides.forEach((slide, index) => {
@@ -93,7 +159,11 @@
     envelopeStage.hidden = false;
     envelopeStage.classList.remove('is-opening');
     openEnvelopeButton.disabled = false;
-    envelopeHint.innerHTML = '<span>✧</span> Tap the bow to open <span>✧</span>';
+    window.clearTimeout(hintResetTimer);
+    openEnvelopeButton.classList.remove('is-pulling');
+    openEnvelopeButton.classList.remove('is-ready');
+    openEnvelopeButton.style.setProperty('--pull-distance', '0px');
+    envelopeHint.innerHTML = '<span>✧</span> Hold the golden thread and pull down <span>✧</span>';
     scrollToTop();
     openEnvelopeButton.focus({ preventScroll: true });
   }
@@ -103,7 +173,6 @@
     render();
   }
 
-  openEnvelopeButton.addEventListener('click', openEnvelope);
   continueButton.addEventListener('click', enterInvitation);
 
   nextButton.addEventListener('click', () => {
