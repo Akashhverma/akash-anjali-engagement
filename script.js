@@ -8,12 +8,13 @@
   const slides = [...document.querySelectorAll('.slide')];
   const backButton = document.getElementById('back-button');
   const nextButton = document.getElementById('next-button');
-  const progressFill = document.getElementById('progress-fill');
   const progressLabel = document.getElementById('progress-label');
   const progressCount = document.getElementById('progress-count');
+  const chapterItems = [...document.querySelectorAll('.chapter-track li')];
   const toast = document.getElementById('toast');
   const labels = ['THE HAPPY COUPLE', 'THE ENGAGEMENT DAY', 'THE GATHERING', 'A LITTLE NOTE'];
   const nextLabels = ['Reveal the date', 'See the venue', 'One last thing'];
+  const invitationUrl = 'https://is.gd/AkashAnjali';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let step = 0;
   let toastTimer;
@@ -50,7 +51,12 @@
 
     progressLabel.textContent = labels[step];
     progressCount.textContent = (step + 1) + ' / ' + slides.length;
-    progressFill.style.width = (((step + 1) / slides.length) * 100) + '%';
+    chapterItems.forEach((item, index) => {
+      item.classList.toggle('is-current', index === step);
+      item.classList.toggle('is-complete', index < step);
+      if (index === step) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
     backButton.innerHTML = step === 0
       ? '← <span>Back to note</span>'
       : '← <span>Back</span>';
@@ -170,26 +176,37 @@
     showToast('Your calendar file is ready ✦');
   });
 
-  document.getElementById('share-button').addEventListener('click', async () => {
-    const shareData = {
-      title: 'Akash weds Anjali · Engagement Invitation',
-      text: 'Join us to celebrate Akash and Anjali on 14 March 2027 at Regal Palace, Barabanki.',
-      url: window.location.href
-    };
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-        return;
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-      }
-    }
+  const whatsappMessage = [
+    'You are warmly invited to Akash & Anjali\'s engagement ceremony! ✨',
+    '',
+    'Sunday, 14 March 2027',
+    'Regal Palace, Awas Vikas, Barabanki',
+    '',
+    'Open our invitation: ' + invitationUrl
+  ].join('\n');
+  document.getElementById('whatsapp-button').href = 'https://wa.me/?text=' + encodeURIComponent(whatsappMessage);
+
+  async function copyText(text) {
     try {
-      await navigator.clipboard.writeText(window.location.href);
-      showToast('Invitation link copied. Send it to someone you love ✦');
+      await navigator.clipboard.writeText(text);
+      return true;
     } catch {
-      showToast('Use your browser address bar to copy the invitation link.');
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      return copied;
     }
+  }
+
+  document.getElementById('copy-link-button').addEventListener('click', async () => {
+    if (await copyText(invitationUrl)) showToast('Short invitation link copied ✦');
+    else showToast('Tap and hold the link to copy it: ' + invitationUrl);
   });
 
   let touchStartX = 0;
@@ -200,4 +217,3 @@
     if (Math.abs(delta) > 60) moveTo(step + (delta < 0 ? 1 : -1));
   }, { passive: true });
 })();
-
