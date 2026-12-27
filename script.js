@@ -210,13 +210,30 @@
     ];
     values.forEach(([id, value]) => {
       const counter = document.getElementById(id);
-      if (counter.textContent === value) return;
-      counter.textContent = value;
-      if (!prefersReducedMotion && typeof counter.animate === 'function') {
-        counter.animate([
+      let digits = [...counter.querySelectorAll('.countdown-digit')];
+      const changedDigits = [];
+      if (digits.length !== value.length) {
+        digits = [...value].map(character => {
+          const digit = document.createElement('span');
+          digit.className = 'countdown-digit';
+          digit.textContent = character;
+          changedDigits.push(digit);
+          return digit;
+        });
+        counter.replaceChildren(...digits);
+      } else {
+        [...value].forEach((character, index) => {
+          if (digits[index].textContent === character) return;
+          digits[index].textContent = character;
+          changedDigits.push(digits[index]);
+        });
+      }
+      if (!changedDigits.length) return;
+      if (!prefersReducedMotion) {
+        changedDigits.forEach(digit => digit.animate([
           { opacity: .25, transform: 'translateY(-8px) rotateX(38deg)' },
           { opacity: 1, transform: 'translateY(0) rotateX(0)' }
-        ], { duration: 360, easing: 'cubic-bezier(.16,1,.3,1)' });
+        ], { duration: 360, easing: 'cubic-bezier(.16,1,.3,1)' }));
       }
     });
   }
