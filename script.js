@@ -209,11 +209,4 @@
     else showToast('Tap and hold the link to copy it: ' + invitationUrl);
   });
 
-  let touchStartX = 0;
-  const story = document.getElementById('story');
-  story.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
-  story.addEventListener('touchend', event => {
-    const delta = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(delta) > 60) moveTo(step + (delta < 0 ? 1 : -1));
-  }, { passive: true });
 })();
