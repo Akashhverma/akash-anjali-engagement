@@ -459,7 +459,7 @@ h1, h2 { margin: 0; color: var(--wine); font-family: var(--serif); font-weight: 
 .date-day::after { transform: scaleX(-1); }
 .date-number { position: relative; top: -14px; z-index: 0; display: block; isolation: isolate; min-width: 170px; padding: 12px 0; font-size: clamp(100px, 15vw, 136px); letter-spacing: -.08em; line-height: .82; text-indent: -6px; }
 .date-number::before { position: absolute; z-index: -1; top: calc(50% + 14px); left: 50%; width: 164px; height: 164px; background: radial-gradient(circle, rgba(228,208,167,.35), rgba(251,247,237,.02) 68%); border: 1px solid rgba(170,136,86,.28); border-radius: 50%; box-shadow: inset 0 0 0 6px rgba(255,255,255,.17), 0 0 28px rgba(193,157,96,.08); content: ''; transform: translate(-50%,-50%); }
-.date-month { position: relative; top: -5px; left: 5px; margin-top: 5px; font-family: var(--sans); font-size: 19px; font-weight: 600; letter-spacing: .31em; }
+.date-month { position: relative; top: -5px; left: 10px; margin-top: 5px; font-family: var(--sans); font-size: 19px; font-weight: 600; letter-spacing: .31em; }
 .date-year { position: relative; top: 5px; margin-top: 13px; color: #907e69; font-size: 25px; letter-spacing: .17em; }
 .date-display + .fine-rule { margin-top: 17px; }
 .date-display ~ .lede { margin-top: 15px; font-size: 15px; }
